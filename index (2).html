@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>UnknownModz — Services & Rates</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d16;--s1:#0f1626;--s2:#16203a;--ln:#222d47;--ln2:#33415f;--tx:#eef2f9;--mu:#9aa6bd;--ac:#22d3ee;--bn:#f0b90b;--wa:#25d366}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--tx);font:14px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(700px 420px at 12% -5%,rgba(34,211,238,.17),transparent),radial-gradient(700px 480px at 95% 8%,rgba(167,139,250,.2),transparent),radial-gradient(600px 400px at 50% 100%,rgba(244,114,182,.09),transparent);background-attachment:fixed}
+.mu{color:var(--mu)}.num{font-variant-numeric:tabular-nums}.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.panel{background:linear-gradient(180deg,#131c31,#0d1423);border:1px solid var(--ln2);border-radius:14px;box-shadow:0 22px 40px -26px #000}
+.btn{border:1px solid var(--ln2);background:var(--s2);color:var(--tx);padding:.45rem .85rem;border-radius:9px;font-size:.8125rem;font-weight:600;cursor:pointer;transition:transform .1s,box-shadow .1s,background .12s;box-shadow:0 3px 0 #0a0f1c}
+.btn:hover{background:#1d2a4a}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0a0f1c}
+.btn-p{background:var(--ac);border-color:var(--ac);color:#04161c;box-shadow:0 3px 0 #11788a}.btn-p:hover{background:#67e8f9}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#03210f;box-shadow:0 3px 0 #168a41}.btn-wa:hover{background:#4ee184}
+.btn-d{color:#f0928f}.btn-on{border-color:var(--ac);color:var(--ac)}
+.big{padding:.75rem 1.3rem;font-size:.95rem;border-radius:11px}
+.btn:focus-visible,.tab:focus-visible,.fld:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tab{padding:.4rem .95rem;margin:0 .5rem .6rem 0;border:1px solid var(--ln2);border-radius:999px;background:var(--s1);color:#cbd5e1;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:.12s}
+.tab:hover{border-color:var(--c)}
+.tab.on{background:var(--c);border-color:var(--c);color:#06101a;font-weight:700;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.fld{width:100%;background:#0a101d;border:1px solid var(--ln2);border-radius:9px;padding:.55rem .75rem;color:var(--tx);font-size:.875rem}
+.fld::placeholder{color:#5d6a85}
+label.l{display:block;font-size:.78rem;color:var(--mu);margin:.8rem 0 .3rem}
+.tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;border:1px solid}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;background:linear-gradient(100deg,#67e8f9,#c4b5fd,#f9a8d4,#c4b5fd,#67e8f9);background-size:200% 100%;animation:shine 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{background:var(--s1);border:1px solid var(--ln);border-radius:8px;padding:.2rem .6rem;font-size:.78rem}.chip b{color:#fff;font-weight:600}
+.gh{display:flex;align-items:center;gap:.65rem;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:1rem}
+.gh i{width:6px;height:1.4rem;border-radius:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.gh span{font-size:.72rem;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 .5rem}
+.card{--rx:0deg;--ry:0deg;display:flex;flex-direction:column;padding:1.1rem;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--ln));border-top:3px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 15%,#0f1626),#0d1423 62%);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 24px 34px -22px #000,0 0 0 0 var(--c);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s,box-shadow .2s}
+.card:hover{box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 30px 40px -22px #000,0 0 26px -8px var(--c)}
+.card h4{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.3}
+.card p{font-size:.82rem;color:var(--mu);flex:1;margin-top:.4rem}
+.pr{margin-top:1rem;display:flex;align-items:baseline;gap:.55rem}
+.pr span{font-size:1.55rem;font-weight:800;color:var(--c)}
+.pr em{font-style:normal;font-size:.72rem;color:#cbd5e1;border:1px solid var(--ln2);padding:.05rem .5rem;border-radius:999px}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.scene{width:170px;height:170px;perspective:800px;margin:0 2.5rem}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(30deg);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotateX(-20deg) rotateY(390deg)}}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.cube b:nth-child(1){transform:translateZ(85px);background:rgba(34,211,238,.3)}
+.cube b:nth-child(2){transform:rotateY(90deg) translateZ(85px);background:rgba(167,139,250,.32)}
+.cube b:nth-child(3){transform:rotateY(180deg) translateZ(85px);background:rgba(244,114,182,.3)}
+.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(85px);background:rgba(251,191,36,.3)}
+.cube b:nth-child(5){transform:rotateX(90deg) translateZ(85px);background:rgba(74,222,128,.3)}
+.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(85px);background:rgba(96,165,250,.3)}
+#qTotal{color:#67e8f9}
+.modal{position:fixed;inset:0;background:rgba(5,8,14,.82);display:none;align-items:center;justify-content:center;z-index:60;padding:1rem;overflow:auto}
+.modal.show{display:flex}
+.modal>div{width:100%;max-width:28rem;background:#0f1626;border:1px solid var(--ln2);border-radius:14px;padding:1.4rem;max-height:92vh;overflow:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:.78rem;color:var(--mu);text-align:left;font-weight:600;padding:.7rem .85rem;border-bottom:1px solid var(--ln2);white-space:nowrap}
+td{padding:.85rem .85rem;border-bottom:1px solid var(--ln);vertical-align:top;font-size:.875rem}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:var(--s2)}
+details{border-top:1px solid var(--ln)}
+details summary{cursor:pointer;list-style:none;padding:.7rem 0;font-size:.85rem;font-weight:600;display:flex;justify-content:space-between;gap:.5rem}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--ac)}details[open] summary::after{content:"–"}
+.hide{display:none!important}
+@media(max-width:1023px){#quote{position:fixed;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .22s;z-index:40;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;border-bottom:0}#quote.open{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cube{animation:none}}
+
+body{overflow-x:clip}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes bob{50%{translate:0 -14px}}
+@keyframes drift{to{translate:34px 24px}}
+@keyframes pulse{0%{box-shadow:0 3px 0 #168a41,0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 3px 0 #168a41,0 0 0 16px rgba(37,211,102,0)}}
+@keyframes pop{from{opacity:0;transform:perspective(900px) translateY(46px) rotateX(-28deg) scale(.96)}}
+.scene{animation:bob 5s ease-in-out infinite}
+#heroWa{animation:pulse 2.2s infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(44px);z-index:-1;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:#22d3ee;left:-50px;top:10px;opacity:.2}
+.o2{width:300px;height:300px;background:#a78bfa;right:4%;top:-30px;opacity:.24;animation-duration:12s}
+.o3{width:200px;height:200px;background:#f472b6;right:32%;bottom:-40px;opacity:.15;animation-duration:10s}
+.rv{opacity:0;transform:translateY(26px) perspective(800px) rotateX(-14deg);transform-origin:50% 100%;transition:opacity .8s var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.card.pre{opacity:0}
+.card.pre.show{opacity:1;animation:pop .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms) backwards}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:90;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6)}
+@media(prefers-reduced-motion:reduce){.rv,.card.pre{opacity:1!important;transform:none!important;animation:none!important}.scene,.orb,#heroWa,.hero{animation:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.card{cursor:pointer}
+.more{font-size:.75rem;font-weight:700;color:var(--c);margin-top:.75rem}
+.thumb{height:56px;width:90px;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer;opacity:.65;flex:none;transition:.12s}
+.thumb.on,.thumb:hover{border-color:var(--ac);opacity:1}
+#detMain{cursor:zoom-in}
+#google_translate_element{line-height:0}
+.goog-te-gadget{font-size:0!important;color:transparent!important}
+.goog-te-gadget>span,.goog-te-gadget .goog-logo-link{display:none!important}
+.goog-te-gadget select.goog-te-combo{font:600 .75rem Inter,sans-serif;background:var(--s2);color:var(--tx);border:1px solid var(--ln2);border-radius:9px;padding:.45rem .3rem;max-width:5.2rem;margin:0;cursor:pointer}
+@media(min-width:640px){.goog-te-gadget select.goog-te-combo{max-width:10rem}}
+iframe.skiptranslate,.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+#goog-gt-tt,.goog-tooltip{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+html{overflow-x:hidden;overscroll-behavior-x:none}
+html,body{max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+.orbs{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent 100%);mask-image:linear-gradient(#000 50%,transparent 100%)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav class="sticky top-0 z-50" style="background:rgba(9,13,22,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2 sm:gap-3">
+    <a href="#top" id="bName2" class="font-extrabold text-white text-base sm:text-lg notranslate truncate min-w-0 shrink"></a>
+    <div class="hidden sm:flex gap-7 text-sm"><a href="#how" class="mu hover:text-white">How it works</a><a href="#catalog" class="mu hover:text-white">Services</a><a href="#footer" class="mu hover:text-white">Contact</a></div>
+    <div class="flex items-center gap-2 shrink-0"><div id="langBox" class="notranslate flex items-center gap-1.5" title="Language"><svg class="hidden sm:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa6bd" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div id="google_translate_element"></div></div><button class="btn btn-wa whitespace-nowrap" id="navWa"><span class="hidden sm:inline">Order on </span>WhatsApp</button></div>
+  </div>
+</nav>
+<header id="top" class="relative isolate"><div class="orbs" aria-hidden="true"><i class="orb o1" data-sp=".12"></i><i class="orb o2" data-sp="-.1"></i><i class="orb o3" data-sp=".2"></i></div>
+  <div id="adminBar" class="hide mt-3" style="background:#111a2e;border-block:1px solid var(--ln2)">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-2">
+      <span class="text-[13px] mu mr-2">Admin mode</span>
+      <button class="btn btn-p" id="aAdd">Add New Service</button>
+      <button class="btn" id="aKey">Change Admin Key</button>
+      <button class="btn" id="aCopy">Copy Catalog Data</button>
+      <button class="btn btn-d" id="aReset">Reset Default Catalog</button>
+      <button class="btn" id="aOut">Log out</button>
+    </div>
+  </div>
+  <section class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-[1fr_auto] gap-8 items-center relative isolate">
+    <div class="min-w-0">
+      <div class="flex flex-wrap gap-2 mb-5 rv">
+        <span class="tag" style="color:var(--bn);border-color:rgba(240,185,11,.55);background:rgba(240,185,11,.1)">Binance Only</span>
+        <span class="tag" style="color:#4ade80;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)"><i class="dot"></i>Available for Custom Orders</span>
+      </div>
+      <h1 id="bName" class="hero rv notranslate" style="--d:.1s">UnknownModz</h1>
+      <p id="bBio" class="text-lg mt-4 max-w-xl rv" style="color:#cbd5e1;--d:.2s"></p>
+      <div id="contact" class="flex flex-wrap gap-2 mt-4 rv" style="--d:.3s"></div>
+      <div class="flex flex-wrap gap-3 mt-7 rv" style="--d:.4s">
+        <button class="btn btn-wa big" id="heroWa">Order on WhatsApp</button>
+        <a href="#catalog" class="btn big inline-block">View rates</a>
+      </div>
+    </div>
+    <div class="hidden md:block" data-sp="-.1" aria-hidden="true"><div class="rv" style="--d:.3s"><div class="scene"><div class="cube"><b>UI</b><b>API</b><b>KEY</b><b>APK</b><b>SDK</b><b>$</b></div></div></div></div>
+  </section>
+</header>
+
+<section class="max-w-6xl mx-auto px-4 pb-8" id="how">
+  <h2 class="text-2xl font-extrabold text-white mb-4 rv">How ordering works</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="panel p-4 rv" style="--d:0.0s"><div class="text-3xl font-extrabold" style="color:#22d3ee">1</div><h3 class="font-bold text-white mt-1">Message me on WhatsApp</h3><p class="text-[13px] mu mt-1">Tell me what you need, or send the quote you built below.</p></div><div class="panel p-4 rv" style="--d:0.1s"><div class="text-3xl font-extrabold" style="color:#a78bfa">2</div><h3 class="font-bold text-white mt-1">Get a price</h3><p class="text-[13px] mu mt-1">The final price is confirmed before work starts. Reverse engineering begins with an inspection.</p></div><div class="panel p-4 rv" style="--d:0.2s"><div class="text-3xl font-extrabold" style="color:#f472b6">3</div><h3 class="font-bold text-white mt-1">Pay with Binance</h3><p class="text-[13px] mu mt-1">Binance is the only payment method. Work starts once your payment is confirmed.</p></div><div class="panel p-4 rv" style="--d:0.30000000000000004s"><div class="text-3xl font-extrabold" style="color:#4ade80">4</div><h3 class="font-bold text-white mt-1">Receive your order</h3><p class="text-[13px] mu mt-1">I deliver your order, and small fixes within the agreed scope are covered for a short time.</p></div></div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 py-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+  <section class="min-w-0" id="catalog">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Services and rates</h2>
+        <p class="mu text-[13px]">Prices are in USD. The final price is confirmed before work starts.</p>
+      </div>
+      <div class="flex gap-2 w-full sm:w-auto">
+        <input id="q" class="fld sm:w-64" type="search" placeholder="Search services or features" aria-label="Search services">
+        <button class="btn shrink-0" id="vt">Table view</button>
+      </div>
+    </div>
+    <div id="pills" class="flex flex-wrap mb-6"></div>
+    <div id="list"></div>
+  </section>
+
+  <aside id="quote" class="panel p-4 self-start lg:sticky lg:top-4">
+    <div class="flex justify-between items-center">
+      <h2 class="font-extrabold text-white text-lg">Your quote</h2>
+      <button class="btn lg:hidden" id="qClose">Close</button>
+    </div>
+    <div id="qItems" class="mt-3 text-sm"></div>
+    <div class="mt-4 pt-3" style="border-top:1px solid var(--ln)">
+      <div class="flex items-baseline justify-between">
+        <span class="mu text-[13px]">Estimated total</span>
+        <span id="qTotal" class="num text-xl font-semibold">$0</span>
+      </div>
+      <div class="text-[13px] mt-2" style="color:var(--bn)">Payment Method: Binance Only</div>
+    </div>
+    <label class="l" for="qNotes">Project Notes / Requirements</label>
+    <textarea id="qNotes" class="fld" rows="4" placeholder="App name, platform, deadline"></textarea>
+    <button class="btn btn-wa w-full mt-3 py-2.5" id="qWa">Order on WhatsApp</button>
+    <button class="btn w-full mt-2 py-2" id="qCopy">Copy Quote for Telegram / Discord</button>
+    <div class="mt-6">
+      <h3 class="text-sm font-semibold mb-2">Pricing &amp; Terms FAQ</h3>
+      <details><summary>Which payment methods do you accept?</summary><p class="text-[13px] mu pb-3">Binance only, either Binance Pay or the wallet details I send you. No other methods. Work starts once the agreed payment is confirmed.</p></details>
+      <details><summary>Is there an inspection fee for reverse engineering?</summary><p class="text-[13px] mu pb-3">Yes. I look at the app first and price it afterwards. A small inspection fee covers that look and is deducted from the final price if you go ahead. Ranges are estimates until then.</p></details>
+      <details><summary>Are domain and hosting included?</summary><p class="text-[13px] mu pb-3">No. Domains and paid hosting are billed separately. You can buy them yourself and share DNS access, or I can register them and add the cost to your quote.</p></details>
+      <details style="border-bottom:1px solid var(--ln)"><summary>What is your revision policy?</summary><p class="text-[13px] mu pb-3">Small fixes within the agreed scope are included for a short window after delivery. New features and problems caused by your own edits are billed as post-delivery updates.</p></details>
+    </div>
+  </aside>
+</main>
+
+<footer id="footer" style="border-top:1px solid var(--ln);background:#080b13">
+  <div class="max-w-6xl mx-auto px-4 py-9 grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+    <div><div class="font-extrabold text-white text-lg notranslate" id="fName"></div><p class="text-[13px] mu mt-1 max-w-md">Custom dialogs, backends, key systems and app analysis. Payments are accepted via Binance only.</p></div>
+    <div class="flex flex-wrap gap-2"><button class="btn btn-wa" id="footWa">Order on WhatsApp</button><button class="btn hide" id="bBrand">Customize Brand</button></div>
+  </div>
+  <div id="copy" class="text-center text-xs mu pb-24 sm:pb-8" style="user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent">© <span id="yr"></span> <span id="fName2"></span>. All rights reserved.</div>
+</footer>
+
+<button id="qfab" class="btn btn-p lg:hidden fixed bottom-4 right-4 z-30 py-2.5 px-4">Quote (<span id="qCount">0</span>)</button>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-[70] panel px-4 py-2 text-sm hide" style="border-color:var(--ln2)"></div>
+
+<div class="modal" id="mDet"><div id="detBody" style="max-width:46rem"></div></div>
+
+<div class="modal" id="mLogin"><div>
+  <h3 class="font-semibold text-base">Admin login</h3>
+  <label class="l" for="lKey">Access key</label>
+  <input id="lKey" type="password" class="fld" autocomplete="off">
+  <p id="lErr" class="text-[13px] mt-2 hide" style="color:#f0928f">That key is not correct.</p>
+  <p class="text-[13px] mu mt-3"><span class="mono">Enter Key To Login In.</span></p>
+  <div class="flex gap-2 justify-end mt-5"><button class="btn" data-close>Cancel</button><button class="btn btn-p" id="lGo">Log in</button></div>
+</div></div>
+
+<div class="modal" id="mKey"><div>
+  <h3 class="font-semibold text-base">Change admin key</h3>
+  <label class="l" for="kNew">New access key (4+ characters)</label>
+  <input id="kNew" type="password" class="fld" autocomplete="off">
+  <div class="flex gap-2 justify-end mt-5"><button class="btn" data-close>Cancel</button><button class="btn btn-p" id="kSave">Save key</button></div>
+</div></div>
+
+<div class="modal" id="mBrand"><div>
+  <h3 class="font-semibold text-base">Customize brand</h3>
+  <label class="l" for="fN">Brand name</label><input id="fN" class="fld">
+  <label class="l" for="fB">Bio / tagline</label><textarea id="fB" class="fld" rows="2"></textarea>
+  <label class="l" for="fP">Binance Pay ID / wallet info</label><input id="fP" class="fld mono">
+  <label class="l" for="fW">WhatsApp number (country code, digits only)</label><input id="fW" class="fld mono" placeholder="15551234567" inputmode="numeric">
+  <label class="l" for="fT">Telegram handle</label><input id="fT" class="fld" placeholder="@handle">
+  <label class="l" for="fD">Discord username</label><input id="fD" class="fld">
+  <div class="flex gap-2 justify-end mt-5"><button class="btn" data-close>Close</button><button class="btn btn-p" id="bSave">Save brand</button></div>
+</div></div>
+
+<div class="modal" id="mSvc"><div>
+  <h3 id="sTitle" class="font-semibold text-base">Add new service</h3>
+  <label class="l" for="sCatSel">Category</label>
+  <select id="sCatSel" class="fld"></select>
+  <input id="sCat" class="fld mt-2 hide" placeholder="New category name">
+  <label class="l" for="sName">Service name</label><input id="sName" class="fld">
+  <div class="grid grid-cols-2 gap-3">
+    <div><label class="l" for="sMin">Min price (USD)</label><input id="sMin" type="number" min="0" class="fld"></div>
+    <div><label class="l" for="sMax">Max price (USD)</label><input id="sMax" type="number" min="0" class="fld"></div>
+  </div>
+  <label class="flex items-center gap-2 text-[13px] mu mt-3"><input type="checkbox" id="sOpen"> Open-ended (adds “+” after the max price)</label>
+  <label class="l" for="sBill">Billing type</label>
+  <select id="sBill" class="fld"><option>One-time</option><option>Per app</option><option>Yearly</option><option>Per update</option></select>
+  <label class="l" for="sDesc">Description / notes</label><textarea id="sDesc" class="fld" rows="3"></textarea>
+  <label class="l" for="sImgs">Screenshot links (one per line, e.g. from supaimg)</label><textarea id="sImgs" class="fld mono" rows="3" placeholder="https://..."></textarea>
+  <p id="sErr" class="text-[13px] mt-2 hide" style="color:#f0928f"></p>
+  <div class="flex gap-2 justify-end mt-5"><button class="btn" data-close>Cancel</button><button class="btn btn-p" id="sSave">Save service</button></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Custom UI Dialogs','Backend Servers','Key Systems & Panels','App Reverse Engineering','Add-ons & Extras'];
+const DEF=[
+['Custom UI Dialogs','Basic Dialog (Reskin / Template)',5,15,0,'One-time','Color, text, and icon changes on an existing template'],
+['Custom UI Dialogs','Custom Dialog (Built from Scratch)',15,35,0,'One-time','Custom UI/UX, animations, button logic, app integration'],
+['Custom UI Dialogs','Expiry Dialog (Offline / Basic Remote)',10,25,0,'One-time','Date-check or simple remote JSON/raw link expiry check'],
+['Backend Servers','GitHub Admin Control Setup',15,30,0,'One-time','Repo setup with JSON config for app status, updates, and maintenance mode'],
+['Backend Servers','Firebase Admin Setup',25,50,0,'One-time','Realtime Database/Firestore setup, security rules, user/feature control'],
+['Key Systems & Panels','Basic Key Generator Site (Free Host)',30,60,0,'One-time','GitHub Pages/Vercel/Firebase web panel, timed keys, HWID lock, login dialog'],
+['Key Systems & Panels','Combo Package (Dialog + Key Gen + Admin)',50,100,0,'One-time','End-to-end setup: custom login UI, backend database, and working key panel'],
+['Key Systems & Panels','Full Private Domain + Custom Admin + Key System',100,250,1,'One-time','Custom dashboard UI, pause/ban keys, HWID reset, usage logs, custom API'],
+['App Reverse Engineering','Basic Static Analysis & Resource Edits',15,40,0,'Per app','Decompiling APK, string/icon/layout edits, package renaming, basic Smali tweaks'],
+['App Reverse Engineering','Intermediate Code & API Analysis',50,120,0,'Per app','Analyzing obfuscated Smali/DEX, tracing REST API endpoints, bypassing basic SSL pinning or root checks'],
+['App Reverse Engineering','Advanced Native & Tamper Analysis',150,400,1,'Per app','Analyzing native C/C++ .so libraries (IDA/Ghidra), Frida hooking, multi-layer obfuscation, or complex protocol reconstruction'],
+['Add-ons & Extras','Reseller Sub-Panel Feature',30,50,0,'One-time','Allows the buyer to create sub-accounts/credits for their own resellers'],
+['Add-ons & Extras','Custom Domain Registration & DNS',15,20,0,'Yearly','Covers domain cost (or have the client buy it directly and share DNS access)'],
+['Add-ons & Extras','Post-Delivery Updates / Bug Fixes',10,25,0,'Per update','Minor feature additions or fixing issues caused by client edits']
+].map((a,i)=>({id:'d'+i,cat:a[0],name:a[1],min:a[2],max:a[3],open:!!a[4],bill:a[5],desc:a[6]}));
+const DB={name:'UnknownModz',bio:'Custom dialogs, backends, key systems and app analysis, built to order.',pay:'',tg:'',dc:'',wa:''};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let svcs=ld('um_svcs',DEF), brand={...DB,...ld('um_brand',{})}, adminKey=ld('um_key','Unknown2027');
+let admin=false; try{admin=sessionStorage.getItem('um_admin')==='1'}catch(e){}
+let cat='All Services', term='', view=ld('um_view','grid'), sel=new Set(), editId=null;
+
+const price=s=>(s.cat==='Add-ons & Extras'?'+':'')+'$'+s.min+' – $'+s.max+(s.open?'+':'');
+const cats=()=>[...new Set([...CATS,...svcs.map(s=>s.cat)])];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2200)}
+function open_(id){$(id).classList.add('show')}
+function close_(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close_);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)close_()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_()});
+
+const WA_DEFAULT='263772877023'; // Your WhatsApp number (digits only, with country code). Edit it here so every visitor sees the change
+const PAL=['#22d3ee','#a78bfa','#f472b6','#fbbf24','#4ade80','#60a5fa','#fb923c'];
+const ccol=c=>PAL[Math.max(0,cats().indexOf(c))%PAL.length];
+const waNum=()=>String(brand.wa||WA_DEFAULT).replace(/\D/g,'');
+function waGo(text){const n=waNum();if(!n){toast(admin?'Add your WhatsApp number in Customize Brand':'WhatsApp number is not set yet');if(admin)$('#bBrand').click();return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener')}
+const buyText=s=>'Hi '+brand.name+', I want to order: '+s.name+' ('+price(s)+', '+s.bill+'). I will pay with Binance. Please send the details.';
+function renderBrand(){
+  $('#bName').textContent=brand.name;$('#bName2').textContent=brand.name;$('#fName').textContent=brand.name;$('#fName2').textContent=brand.name;document.title=brand.name+' — Services & Rates';
+  $('#bBio').textContent=brand.bio;
+  const c=[],w=waNum();if(w)c.push('WhatsApp: <b>+'+w+'</b>');if(brand.pay)c.push('Binance Pay: <b class="mono">'+esc(brand.pay)+'</b>');if(brand.tg)c.push('Telegram: <b>'+esc(brand.tg)+'</b>');if(brand.dc)c.push('Discord: <b>'+esc(brand.dc)+'</b>');
+  $('#contact').innerHTML=c.map(x=>'<span class="chip mu">'+x+'</span>').join('');
+  $('#bBrand').classList.toggle('hide',!admin);$('#adminBar').classList.toggle('hide',!admin);
+}
+function filtered(){
+  const t=term.toLowerCase();
+  return svcs.filter(s=>(cat==='All Services'||s.cat===cat)&&(!t||(s.name+' '+s.desc+' '+s.cat+' '+s.bill).toLowerCase().includes(t)));
+}
+function actions(s){
+  const on=sel.has(s.id);
+  return '<button class="btn btn-wa" data-b="'+s.id+'">Buy on WhatsApp</button><button class="btn '+(on?'btn-on':'')+'" data-q="'+s.id+'">'+(on?'In quote':'+ Add to Quote')+'</button>'+
+  (admin?'<button class="btn" data-e="'+s.id+'">Edit</button><button class="btn btn-d" data-x="'+s.id+'">Delete</button>':'');
+}
+function renderList(){
+  const L=filtered();$('#vt').textContent=view==='grid'?'Table view':'Card view';
+  if(!L.length){$('#list').innerHTML='<div class="panel p-8 text-center mu">No services match. Clear the search or choose another category.</div>';return}
+  if(view==='grid'){
+    $('#list').innerHTML=cats().filter(c=>L.some(s=>s.cat===c)).map(c=>{
+      const g=L.filter(s=>s.cat===c),col=ccol(c);
+      return '<section class="mb-9"><h3 class="gh rv" style="--c:'+col+'"><i></i>'+esc(c)+'<span>'+g.length+'</span></h3><div class="grid sm:grid-cols-2 gap-4">'+
+      g.map((s,i)=>'<article class="card pre" data-o="'+s.id+'" style="--c:'+col+';--d:'+(i%2*90)+'ms"><h4>'+esc(s.name)+'</h4><p>'+esc(s.desc)+'</p><div class="more">'+(imgsOf(s).length?imgsOf(s).length+' screenshot'+(imgsOf(s).length>1?'s':'')+' · ':'')+'View details</div><div class="pr"><span class="num">'+price(s)+'</span><em>'+esc(s.bill)+'</em></div><div class="acts">'+actions(s)+'</div></article>').join('')+'</div></section>';
+    }).join('');
+  }else{
+    $('#list').innerHTML='<div class="panel overflow-x-auto"><table><thead><tr><th>Category</th><th>Service</th><th>Price (USD)</th><th>Billing</th><th>Details</th><th></th></tr></thead><tbody>'+
+    L.map(s=>{const col=ccol(s.cat);return '<tr data-o="'+s.id+'" style="cursor:pointer"><td style="color:'+col+';font-weight:700">'+esc(s.cat)+'</td><td class="font-bold text-white">'+esc(s.name)+'</td><td class="num whitespace-nowrap font-bold" style="color:'+col+'">'+price(s)+'</td><td class="whitespace-nowrap">'+esc(s.bill)+'</td><td class="mu" style="min-width:15rem">'+esc(s.desc)+'</td><td><div class="flex flex-wrap gap-2">'+actions(s)+'</div></td></tr>'}).join('')+'</tbody></table></div>';
+  }
+}
+function renderPills(){
+  $('#pills').innerHTML=['All Services',...cats()].map((c,i)=>'<button class="tab '+(c===cat?'on':'')+'" style="--c:'+(i?ccol(c):'#22d3ee')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+}
+function renderQuote(){
+  const items=svcs.filter(s=>sel.has(s.id));
+  $('#qCount').textContent=items.length;
+  $('#qItems').innerHTML=items.length?items.map(s=>'<div class="flex justify-between gap-3 py-2" style="border-top:1px solid var(--ln)"><div><div>'+esc(s.name)+'</div><div class="num text-xs mu">'+price(s)+' · '+esc(s.bill)+'</div></div><button class="text-xs mu hover:text-white" style="background:none;border:0;cursor:pointer" data-q="'+s.id+'" aria-label="Remove '+esc(s.name)+'">Remove</button></div>').join(''):'<p class="text-[13px] mu">Nothing selected yet. Use “+ Add to Quote” on any service.</p>';
+  $('#qTotal').textContent=total(items);
+}
+function total(items){
+  if(!items.length)return '$0';
+  const a=items.reduce((n,s)=>n+s.min,0),b=items.reduce((n,s)=>n+s.max,0),o=items.some(s=>s.open);
+  return '$'+a+' – $'+b+(o?'+':'');
+}
+function renderAll(){renderBrand();renderPills();renderList();renderQuote()}
+
+$('#q').oninput=e=>{term=e.target.value;renderList()};
+$('#vt').onclick=()=>{view=view==='grid'?'table':'grid';sv('um_view',view);renderList()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-q],[data-e],[data-x],[data-c],[data-b],[data-o],[data-k],[data-z],[data-th]');if(!t)return;
+  if(t.dataset.c){cat=t.dataset.c;renderPills();renderList()}
+  else if(t.dataset.q){const id=t.dataset.q;sel.has(id)?sel.delete(id):sel.add(id);renderList();renderQuote();if($('#mDet').classList.contains('show'))openDet(id)}
+  else if(t.dataset.o){openDet(t.dataset.o)}
+  else if(t.dataset.k){close_()}
+  else if(t.dataset.z){window.open(t.src,'_blank','noopener')}
+  else if(t.dataset.th!==undefined){$('#detMain').src=t.src;t.parentNode.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('on',x===t))}
+  else if(t.dataset.b){const s=svcs.find(x=>x.id===t.dataset.b);if(s)waGo(buyText(s))}
+  else if(t.dataset.e){openSvc(t.dataset.e)}
+  else if(t.dataset.x){const s=svcs.find(x=>x.id===t.dataset.x);if(s&&confirm('Delete “'+s.name+'”?')){svcs=svcs.filter(x=>x.id!==s.id);sel.delete(s.id);sv('um_svcs',svcs);if(!cats().includes(cat))cat='All Services';renderAll();toast('Service deleted')}}
+});
+$('#qfab').onclick=()=>$('#quote').classList.add('open');$('#qClose').onclick=()=>$('#quote').classList.remove('open');
+
+const quoteText=items=>[brand.name+' — Service Quote','',...items.map(s=>'• '+s.name+' ('+s.cat+'): '+price(s)+' ['+s.bill+']'),'','Estimated total: '+total(items)+' USD','Payment Method: Binance Only'+(brand.pay?' (Binance Pay ID: '+brand.pay+')':''),'','Project notes:',$('#qNotes').value.trim()||'None'].join('\n');
+$('#qCopy').onclick=async()=>{
+  const items=svcs.filter(s=>sel.has(s.id));if(!items.length){toast('Add at least one service first');return}
+  const txt=quoteText(items);
+  try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast('Quote copied. Paste it into Telegram or Discord.');
+};
+$('#qWa').onclick=()=>{const items=svcs.filter(s=>sel.has(s.id));if(!items.length){toast('Add at least one service first');return}waGo(quoteText(items))};
+$('#heroWa').onclick=()=>waGo('Hi '+brand.name+', I want to place an order.');
+
+const openLogin=()=>{$('#lKey').value='';$('#lErr').classList.add('hide');open_('#mLogin');setTimeout(()=>$('#lKey').focus(),50)};
+const doLogin=()=>{if($('#lKey').value===adminKey){admin=true;try{sessionStorage.setItem('um_admin','1')}catch(e){}close_();renderAll();toast('Admin mode on')}else $('#lErr').classList.remove('hide')};
+$('#lGo').onclick=doLogin;$('#lKey').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+$('#aOut').onclick=()=>{admin=false;try{sessionStorage.removeItem('um_admin')}catch(e){}renderAll();toast('Logged out')};
+$('#aKey').onclick=()=>{$('#kNew').value='';open_('#mKey')};
+$('#kSave').onclick=()=>{const v=$('#kNew').value;if(v.length<4){toast('Key needs 4+ characters');return}adminKey=v;sv('um_key',v);close_();toast('Admin key changed')};
+$('#aReset').onclick=()=>{if(confirm('Reset the catalog to the default services? Your added and edited services will be lost.')){svcs=DEF.map(s=>({...s}));sel.clear();cat='All Services';sv('um_svcs',svcs);renderAll();toast('Catalog reset')}};
+
+$('#bBrand').onclick=()=>{$('#fN').value=brand.name;$('#fB').value=brand.bio;$('#fP').value=brand.pay;$('#fW').value=brand.wa||'';$('#fT').value=brand.tg;$('#fD').value=brand.dc;open_('#mBrand')};
+$('#bSave').onclick=()=>{brand={name:$('#fN').value.trim()||'UnknownModz',bio:$('#fB').value.trim(),pay:$('#fP').value.trim(),wa:$('#fW').value.trim(),tg:$('#fT').value.trim(),dc:$('#fD').value.trim()};sv('um_brand',brand);renderBrand();close_();toast('Brand saved')};
+
+function fillCat(v){
+  const sc=$('#sCatSel');
+  sc.innerHTML=cats().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'<option value="__new">+ Create new category…</option>';
+  sc.value=cats().includes(v)?v:'__new';
+  const n=sc.value==='__new';$('#sCat').value=n?(v||''):'';$('#sCat').classList.toggle('hide',!n);
+}
+$('#sCatSel').onchange=e=>{const n=e.target.value==='__new';$('#sCat').classList.toggle('hide',!n);if(n)$('#sCat').focus()};
+function openSvc(id){
+  editId=id||null;const s=id?svcs.find(x=>x.id===id):{cat:cat==='All Services'?CATS[0]:cat,name:'',min:'',max:'',open:false,bill:'One-time',desc:''};
+  $('#sTitle').textContent=id?'Edit service':'Add new service';
+  fillCat(s.cat);$('#sName').value=s.name;$('#sMin').value=s.min;$('#sMax').value=s.max;$('#sOpen').checked=s.open;$('#sBill').value=s.bill;$('#sDesc').value=s.desc;$('#sImgs').value=(s.imgs||[]).join('\n');$('#sErr').classList.add('hide');open_('#mSvc');
+}
+$('#aAdd').onclick=()=>openSvc();
+$('#sSave').onclick=()=>{
+  const o={cat:($('#sCatSel').value==='__new'?$('#sCat').value.trim():$('#sCatSel').value),name:$('#sName').value.trim(),min:parseFloat($('#sMin').value),max:parseFloat($('#sMax').value),open:$('#sOpen').checked,bill:$('#sBill').value,desc:$('#sDesc').value.trim(),imgs:$('#sImgs').value.split(/\n+/).map(x=>x.trim()).filter(Boolean)};
+  const err=!o.cat?'Type a name for the new category.':!o.name?'Enter a service name.':(isNaN(o.min)||isNaN(o.max))?'Enter both a min and a max price.':o.max<o.min?'Max price must be at least the min price.':o.imgs.some(u=>!/^https?:\/\//i.test(u))?'Screenshot links must start with https://':'';
+  if(err){$('#sErr').textContent=err;$('#sErr').classList.remove('hide');return}
+  if(editId){svcs=svcs.map(s=>s.id===editId?{...s,...o}:s)}else{svcs.push({id:'c'+Date.now(),...o})}
+  if(cat!=='All Services'&&cat!==o.cat)cat=o.cat;sv('um_svcs',svcs);close_();renderAll();toast(editId?'Service updated':'Service added');
+};
+
+
+const LS=$('#list');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  LS.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
+  LS.addEventListener('pointerleave',()=>LS.querySelectorAll('.card').forEach(c=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}));
+}
+let io=null,ready=false;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function observe(){
+  if(!ready)return;
+  const els=document.querySelectorAll('.rv:not(.in),.card.pre:not(.show)');
+  if(!io){els.forEach(e=>e.classList.add(e.classList.contains('card')?'show':'in'));return}
+  els.forEach(e=>io.observe(e));
+}
+function startReveal(){
+  if(!RM&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('card')?'show':'in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  ready=true;observe();
+}
+const _rl=renderList;renderList=function(){_rl();observe()};
+let tk=false;
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform='scaleX('+(h>0?y/h:0)+')';if(!RM)document.querySelectorAll('[data-sp]').forEach(e=>e.style.transform='translate3d(0,'+(y*e.dataset.sp)+'px,0)');tk=false})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const imgsOf=s=>(s.imgs||[]).filter(u=>/^https?:\/\//i.test(u));
+let curDet=null;
+function openDet(id){
+  const s=svcs.find(x=>x.id===id);if(!s)return;curDet=id;
+  const col=ccol(s.cat),im=imgsOf(s),on=sel.has(s.id);
+  const pic=u=>'referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity=.25" src="'+esc(u)+'"';
+  $('#detBody').innerHTML=
+  '<div class="flex items-start justify-between gap-3"><div><div class="text-[13px] font-bold" style="color:'+col+'">'+esc(s.cat)+'</div><h3 class="text-2xl font-extrabold text-white mt-0.5">'+esc(s.name)+'</h3></div><button class="btn" data-k="1">Close</button></div>'+
+  (im.length?'<div class="mt-5"><img id="detMain" data-z="1" alt="'+esc(s.name)+' screenshot" class="w-full rounded-lg" style="border:1px solid var(--ln2);max-height:60vh;object-fit:contain;background:#080b13" '+pic(im[0])+'>'+(im.length>1?'<div class="flex gap-2 mt-2 overflow-x-auto pb-1">'+im.map((u,i)=>'<img data-th="'+i+'" alt="Screenshot '+(i+1)+'" class="thumb'+(i?'':' on')+'" '+pic(u)+'>').join('')+'</div>':'')+'<p class="text-xs mu mt-1">Tap the image to open it full size.</p></div>':(admin?'<p class="text-[13px] mu mt-5">No screenshots yet. Use Edit on this service and paste image links.</p>':''))+
+  '<p class="mt-5" style="color:#cbd5e1">'+esc(s.desc)+'</p>'+
+  '<div class="flex items-baseline gap-3 mt-5"><span class="num text-3xl font-extrabold" style="color:'+col+'">'+price(s)+'</span><span class="text-xs mu">'+esc(s.bill)+'</span></div>'+
+  '<div class="flex flex-wrap gap-2 mt-5"><button class="btn btn-wa big" data-b="'+s.id+'">Buy on WhatsApp</button><button class="btn big '+(on?'btn-on':'')+'" data-q="'+s.id+'">'+(on?'In quote':'+ Add to Quote')+'</button></div>';
+  open_('#mDet');
+}
+$('#aCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(svcs,null,1));toast('Catalog data copied. Send it to me to publish your screenshots.')}catch(e){toast('Copy failed')}};
+$('#navWa').onclick=$('#footWa').onclick=()=>waGo('Hi '+brand.name+', I want to place an order.');
+$('#yr').textContent=new Date().getFullYear();
+let tp=[];$('#copy').addEventListener('click',()=>{const n=Date.now();tp=tp.filter(t=>n-t<1500);tp.push(n);if(tp.length>=3){tp=[];admin?toast('Already in admin mode'):openLogin()}});
+renderAll();startReveal();
+</script>
+<script>function gtInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element")}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=gtInit" async></script>
+</body>
+</html>
