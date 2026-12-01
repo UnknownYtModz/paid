@@ -119,11 +119,13 @@ html,body{max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
   <div id="adminBar" class="hide mt-3" style="background:#111a2e;border-block:1px solid var(--ln2)">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-2">
       <span class="text-[13px] mu mr-2">Admin mode</span>
-      <button class="btn btn-p" id="aAdd">Add New Service</button>
+      <button class="btn" id="aAdd">Add New Service</button>
+      
       <button class="btn" id="aKey">Change Admin Key</button>
-      <button class="btn" id="aCopy">Copy Catalog Data</button>
-      <button class="btn btn-d" id="aReset">Reset Default Catalog</button>
+      <button class="btn btn-p" id="aCopy">Copy services.json</button>
+      <button class="btn btn-d" id="aReset">Discard draft</button>
       <button class="btn" id="aOut">Log out</button>
+      <span id="cloudSt" class="text-[12px] mu w-full"></span>
     </div>
   </div>
   <section class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-[1fr_auto] gap-8 items-center relative isolate">
@@ -273,8 +275,12 @@ const DEF=[
 const DB={name:'UnknownModz',bio:'Custom dialogs, backends, key systems and app analysis, built to order.',pay:'',tg:'',dc:'',wa:''};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let svcs=ld('um_svcs',DEF), brand={...DB,...ld('um_brand',{})}, adminKey=ld('um_key','Unknown2027');
-let admin=false; try{admin=sessionStorage.getItem('um_admin')==='1'}catch(e){}
+// Your services and contact details live in services.json (next to index.html in your GitHub repo).
+// Edit that file on GitHub and the site updates for everyone. The list below is only a backup if the file can't be loaded.
+const DATA_URL='services.json';
+const cp=a=>JSON.parse(JSON.stringify(a));
+let svcs=DEF, brand={...DB}, adminKey=ld('um_key','Unknown2027'), live={svcs:cp(DEF),brand:cp(DB)};
+let admin=false;try{admin=sessionStorage.getItem('um_admin')==='1'}catch(e){}
 let cat='All Services', term='', view=ld('um_view','grid'), sel=new Set(), editId=null;
 
 const price=s=>(s.cat==='Add-ons & Extras'?'+':'')+'$'+s.min+' – $'+s.max+(s.open?'+':'');
@@ -350,7 +356,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.th!==undefined){$('#detMain').src=t.src;t.parentNode.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('on',x===t))}
   else if(t.dataset.b){const s=svcs.find(x=>x.id===t.dataset.b);if(s)waGo(buyText(s))}
   else if(t.dataset.e){openSvc(t.dataset.e)}
-  else if(t.dataset.x){const s=svcs.find(x=>x.id===t.dataset.x);if(s&&confirm('Delete “'+s.name+'”?')){svcs=svcs.filter(x=>x.id!==s.id);sel.delete(s.id);sv('um_svcs',svcs);if(!cats().includes(cat))cat='All Services';renderAll();toast('Service deleted')}}
+  else if(t.dataset.x){const s=svcs.find(x=>x.id===t.dataset.x);if(s&&confirm('Delete “'+s.name+'”?')){svcs=svcs.filter(x=>x.id!==s.id);sel.delete(s.id);persist();if(!cats().includes(cat))cat='All Services';renderAll();toast('Service deleted')}}
 });
 $('#qfab').onclick=()=>$('#quote').classList.add('open');$('#qClose').onclick=()=>$('#quote').classList.remove('open');
 
@@ -365,15 +371,30 @@ $('#qWa').onclick=()=>{const items=svcs.filter(s=>sel.has(s.id));if(!items.lengt
 $('#heroWa').onclick=()=>waGo('Hi '+brand.name+', I want to place an order.');
 
 const openLogin=()=>{$('#lKey').value='';$('#lErr').classList.add('hide');open_('#mLogin');setTimeout(()=>$('#lKey').focus(),50)};
-const doLogin=()=>{if($('#lKey').value===adminKey){admin=true;try{sessionStorage.setItem('um_admin','1')}catch(e){}close_();renderAll();toast('Admin mode on')}else $('#lErr').classList.remove('hide')};
+function setStatus(t){const e=$('#cloudSt');if(e)e.textContent=t}
+const DRAFT_MSG='Draft saved on this device. It is not live yet: tap Copy services.json and paste it into services.json on GitHub.';
+const CLEAN_MSG='No unpublished changes. Edit here, then tap Copy services.json.';
+async function loadData(){
+  try{
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+    const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)throw 0;
+    const d=await r.json();
+    if(Array.isArray(d.services))svcs=d.services.map((x,i)=>({id:'s'+i,imgs:[],...x}));
+    if(d.brand)brand={...DB,...d.brand};
+  }catch(e){}
+  live={svcs:cp(svcs),brand:cp(brand)};
+}
+function persist(){sv('um_draft',{svcs,brand});setStatus(DRAFT_MSG)}
+function useDraft(){const d=ld('um_draft',null);if(d&&Array.isArray(d.svcs)){svcs=d.svcs;brand={...DB,...d.brand};setStatus(DRAFT_MSG)}else setStatus(CLEAN_MSG)}
+const doLogin=()=>{if($('#lKey').value===adminKey){admin=true;try{sessionStorage.setItem('um_admin','1')}catch(e){}close_();useDraft();renderAll();toast('Admin mode on')}else $('#lErr').classList.remove('hide')};
 $('#lGo').onclick=doLogin;$('#lKey').onkeydown=e=>{if(e.key==='Enter')doLogin()};
-$('#aOut').onclick=()=>{admin=false;try{sessionStorage.removeItem('um_admin')}catch(e){}renderAll();toast('Logged out')};
+$('#aOut').onclick=()=>{admin=false;svcs=cp(live.svcs);brand=cp(live.brand);try{sessionStorage.removeItem('um_admin')}catch(e){}renderAll();toast('Logged out')};
 $('#aKey').onclick=()=>{$('#kNew').value='';open_('#mKey')};
 $('#kSave').onclick=()=>{const v=$('#kNew').value;if(v.length<4){toast('Key needs 4+ characters');return}adminKey=v;sv('um_key',v);close_();toast('Admin key changed')};
-$('#aReset').onclick=()=>{if(confirm('Reset the catalog to the default services? Your added and edited services will be lost.')){svcs=DEF.map(s=>({...s}));sel.clear();cat='All Services';sv('um_svcs',svcs);renderAll();toast('Catalog reset')}};
+$('#aReset').onclick=()=>{if(confirm('Discard your unpublished changes and go back to the live services.json?')){try{localStorage.removeItem('um_draft')}catch(e){}svcs=cp(live.svcs);brand=cp(live.brand);sel.clear();cat='All Services';renderAll();setStatus(CLEAN_MSG);toast('Draft discarded')}};
 
 $('#bBrand').onclick=()=>{$('#fN').value=brand.name;$('#fB').value=brand.bio;$('#fP').value=brand.pay;$('#fW').value=brand.wa||'';$('#fT').value=brand.tg;$('#fD').value=brand.dc;open_('#mBrand')};
-$('#bSave').onclick=()=>{brand={name:$('#fN').value.trim()||'UnknownModz',bio:$('#fB').value.trim(),pay:$('#fP').value.trim(),wa:$('#fW').value.trim(),tg:$('#fT').value.trim(),dc:$('#fD').value.trim()};sv('um_brand',brand);renderBrand();close_();toast('Brand saved')};
+$('#bSave').onclick=()=>{brand={name:$('#fN').value.trim()||'UnknownModz',bio:$('#fB').value.trim(),pay:$('#fP').value.trim(),wa:$('#fW').value.trim(),tg:$('#fT').value.trim(),dc:$('#fD').value.trim()};persist();renderBrand();close_();toast('Brand saved')};
 
 function fillCat(v){
   const sc=$('#sCatSel');
@@ -393,7 +414,7 @@ $('#sSave').onclick=()=>{
   const err=!o.cat?'Type a name for the new category.':!o.name?'Enter a service name.':(isNaN(o.min)||isNaN(o.max))?'Enter both a min and a max price.':o.max<o.min?'Max price must be at least the min price.':o.imgs.some(u=>!/^https?:\/\//i.test(u))?'Screenshot links must start with https://':'';
   if(err){$('#sErr').textContent=err;$('#sErr').classList.remove('hide');return}
   if(editId){svcs=svcs.map(s=>s.id===editId?{...s,...o}:s)}else{svcs.push({id:'c'+Date.now(),...o})}
-  if(cat!=='All Services'&&cat!==o.cat)cat=o.cat;sv('um_svcs',svcs);close_();renderAll();toast(editId?'Service updated':'Service added');
+  if(cat!=='All Services'&&cat!==o.cat)cat=o.cat;persist();close_();renderAll();toast(editId?'Service updated':'Service added');
 };
 
 
@@ -432,11 +453,12 @@ function openDet(id){
   '<div class="flex flex-wrap gap-2 mt-5"><button class="btn btn-wa big" data-b="'+s.id+'">Buy on WhatsApp</button><button class="btn big '+(on?'btn-on':'')+'" data-q="'+s.id+'">'+(on?'In quote':'+ Add to Quote')+'</button></div>';
   open_('#mDet');
 }
-$('#aCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(svcs,null,1));toast('Catalog data copied. Send it to me to publish your screenshots.')}catch(e){toast('Copy failed')}};
+$('#aCopy').onclick=async()=>{const t=JSON.stringify({brand,services:svcs.map(({id,cat,name,min,max,open,bill,desc,imgs})=>({id,cat,name,min,max,open,bill,desc,imgs:imgs||[]}))},null,2);try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into services.json on GitHub and commit.')}catch(e){toast('Copy failed')}};
 $('#navWa').onclick=$('#footWa').onclick=()=>waGo('Hi '+brand.name+', I want to place an order.');
 $('#yr').textContent=new Date().getFullYear();
 let tp=[];$('#copy').addEventListener('click',()=>{const n=Date.now();tp=tp.filter(t=>n-t<1500);tp.push(n);if(tp.length>=3){tp=[];admin?toast('Already in admin mode'):openLogin()}});
-renderAll();startReveal();
+renderBrand();
+loadData().then(()=>{if(admin)useDraft();renderAll();startReveal()});
 </script>
 <script>function gtInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element")}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=gtInit" async></script>
