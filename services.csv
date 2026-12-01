@@ -1,15 +1,166 @@
-﻿Category,Service,Min USD,Max USD,Billing,Description
-Custom UI Dialogs,Basic Dialog (Reskin / Template),5,15,One-time,"Color, text, and icon changes on an existing template"
-Custom UI Dialogs,Custom Dialog (Built from Scratch),15,35,One-time,"Custom UI/UX, animations, button logic, app integration"
-Custom UI Dialogs,Expiry Dialog (Offline / Basic Remote),10,25,One-time,Date-check or simple remote JSON/raw link expiry check
-Backend Servers,GitHub Admin Control Setup,15,30,One-time,"Repo setup with JSON config for app status, updates, and maintenance mode"
-Backend Servers,Firebase Admin Setup,25,50,One-time,"Realtime Database/Firestore setup, security rules, user/feature control"
-Key Systems & Panels,Basic Key Generator Site (Free Host),30,60,One-time,"GitHub Pages/Vercel/Firebase web panel, timed keys, HWID lock, login dialog"
-Key Systems & Panels,Combo Package (Dialog + Key Gen + Admin),50,100,One-time,"End-to-end setup: custom login UI, backend database, and working key panel"
-Key Systems & Panels,Full Private Domain + Custom Admin + Key System,100,250+,One-time,"Custom dashboard UI, pause/ban keys, HWID reset, usage logs, custom API"
-App Reverse Engineering,Basic Static Analysis & Resource Edits,15,40,Per app,"Decompiling APK, string/icon/layout edits, package renaming, basic Smali tweaks"
-App Reverse Engineering,Intermediate Code & API Analysis,50,120,Per app,"Analyzing obfuscated Smali/DEX, tracing REST API endpoints, bypassing basic SSL pinning or root checks"
-App Reverse Engineering,Advanced Native & Tamper Analysis,150,400+,Per app,"Analyzing native C/C++ .so libraries (IDA/Ghidra), Frida hooking, multi-layer obfuscation, or complex protocol reconstruction"
-Add-ons & Extras,Reseller Sub-Panel Feature,30,50,One-time,Allows the buyer to create sub-accounts/credits for their own resellers
-Add-ons & Extras,Custom Domain Registration & DNS,15,20,Yearly,Covers domain cost (or have the client buy it directly and share DNS access)
-Add-ons & Extras,Post-Delivery Updates / Bug Fixes,10,25,Per update,Minor feature additions or fixing issues caused by client edits
+{
+  "brand": {
+    "name": "UnknownModz",
+    "bio": "Custom dialogs, backends, key systems and app analysis, built to order.",
+    "pay": "",
+    "tg": "",
+    "dc": "",
+    "wa": "263772877023"
+  },
+  "services": [
+    {
+      "id": "d0",
+      "cat": "Custom UI Dialogs",
+      "name": "Basic Dialog (Reskin / Template)",
+      "min": 5,
+      "max": 15,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Color, text, and icon changes on an existing template",
+      "imgs": []
+    },
+    {
+      "id": "d1",
+      "cat": "Custom UI Dialogs",
+      "name": "Custom Dialog (Built from Scratch)",
+      "min": 15,
+      "max": 35,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Custom UI/UX, animations, button logic, app integration",
+      "imgs": []
+    },
+    {
+      "id": "d2",
+      "cat": "Custom UI Dialogs",
+      "name": "Expiry Dialog (Offline / Basic Remote)",
+      "min": 10,
+      "max": 25,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Date-check or simple remote JSON/raw link expiry check",
+      "imgs": []
+    },
+    {
+      "id": "d3",
+      "cat": "Backend Servers",
+      "name": "GitHub Admin Control Setup",
+      "min": 15,
+      "max": 30,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Repo setup with JSON config for app status, updates, and maintenance mode",
+      "imgs": []
+    },
+    {
+      "id": "d4",
+      "cat": "Backend Servers",
+      "name": "Firebase Admin Setup",
+      "min": 25,
+      "max": 50,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Realtime Database/Firestore setup, security rules, user/feature control",
+      "imgs": []
+    },
+    {
+      "id": "d5",
+      "cat": "Key Systems & Panels",
+      "name": "Basic Key Generator Site (Free Host)",
+      "min": 30,
+      "max": 60,
+      "open": false,
+      "bill": "One-time",
+      "desc": "GitHub Pages/Vercel/Firebase web panel, timed keys, HWID lock, login dialog",
+      "imgs": []
+    },
+    {
+      "id": "d6",
+      "cat": "Key Systems & Panels",
+      "name": "Combo Package (Dialog + Key Gen + Admin)",
+      "min": 50,
+      "max": 100,
+      "open": false,
+      "bill": "One-time",
+      "desc": "End-to-end setup: custom login UI, backend database, and working key panel",
+      "imgs": []
+    },
+    {
+      "id": "d7",
+      "cat": "Key Systems & Panels",
+      "name": "Full Private Domain + Custom Admin + Key System",
+      "min": 100,
+      "max": 250,
+      "open": true,
+      "bill": "One-time",
+      "desc": "Custom dashboard UI, pause/ban keys, HWID reset, usage logs, custom API",
+      "imgs": []
+    },
+    {
+      "id": "d8",
+      "cat": "App Reverse Engineering",
+      "name": "Basic Static Analysis & Resource Edits",
+      "min": 15,
+      "max": 40,
+      "open": false,
+      "bill": "Per app",
+      "desc": "Decompiling APK, string/icon/layout edits, package renaming, basic Smali tweaks",
+      "imgs": []
+    },
+    {
+      "id": "d9",
+      "cat": "App Reverse Engineering",
+      "name": "Intermediate Code & API Analysis",
+      "min": 50,
+      "max": 120,
+      "open": false,
+      "bill": "Per app",
+      "desc": "Analyzing obfuscated Smali/DEX, tracing REST API endpoints, bypassing basic SSL pinning or root checks",
+      "imgs": []
+    },
+    {
+      "id": "d10",
+      "cat": "App Reverse Engineering",
+      "name": "Advanced Native & Tamper Analysis",
+      "min": 150,
+      "max": 400,
+      "open": true,
+      "bill": "Per app",
+      "desc": "Analyzing native C/C++ .so libraries (IDA/Ghidra), Frida hooking, multi-layer obfuscation, or complex protocol reconstruction",
+      "imgs": []
+    },
+    {
+      "id": "d11",
+      "cat": "Add-ons & Extras",
+      "name": "Reseller Sub-Panel Feature",
+      "min": 30,
+      "max": 50,
+      "open": false,
+      "bill": "One-time",
+      "desc": "Allows the buyer to create sub-accounts/credits for their own resellers",
+      "imgs": []
+    },
+    {
+      "id": "d12",
+      "cat": "Add-ons & Extras",
+      "name": "Custom Domain Registration & DNS",
+      "min": 15,
+      "max": 20,
+      "open": false,
+      "bill": "Yearly",
+      "desc": "Covers domain cost (or have the client buy it directly and share DNS access)",
+      "imgs": []
+    },
+    {
+      "id": "d13",
+      "cat": "Add-ons & Extras",
+      "name": "Post-Delivery Updates / Bug Fixes",
+      "min": 10,
+      "max": 25,
+      "open": false,
+      "bill": "Per update",
+      "desc": "Minor feature additions or fixing issues caused by client edits",
+      "imgs": []
+    }
+  ]
+}
